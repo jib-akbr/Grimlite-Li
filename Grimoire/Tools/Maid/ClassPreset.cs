@@ -128,7 +128,7 @@ namespace Grimoire.Tools.Maid
             UI.Maid.MaidRemake.Instance.tbBuffSkill.Text = "5";
 
             // additional settings
-            UI.Maid.MaidRemake.Instance.cbWaitSkill.Checked = true;
+            // UI.Maid.MaidRemake.Instance.cbWaitSkill.Checked = true;
         }
 
         public static void SC()

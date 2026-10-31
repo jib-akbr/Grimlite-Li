@@ -599,6 +599,9 @@ namespace Grimoire.Tools
             //Console.WriteLine($"server: {packet}");
             //case "aura+":
             // dynamic ptext = JsonConvert.DeserializeObject<dynamic>(packet);
+            if (!packet.StartsWith("{"))
+                return packet;
+
             JObject ptext = JObject.Parse(packet);
             JObject bigObject = (JObject)ptext["b"]["o"];
             JArray actions = (JArray)bigObject["a"];
@@ -613,15 +616,26 @@ namespace Grimoire.Tools
                     i++;
                     string cmd = (string)action["cmd"];
                     string tInf = (string)action["tInf"];
-                    if (cmd == "aura-" && action["aura"]?["nam"] != null)
+                    if (action["aura"]?["nam"] != null)
                     {
                         string name = (string)(action["aura"]?["nam"]);
+                        double value = action["aura"]?["val"]?.Value<double>() ??
+                            action["aura"]?["stk"]?.Value<double>() ?? 1;
+                        //LogForm.Instance.devDebug($"aura : {cmd}");
                         if (tInf == $"p:{Player.UserID}")
                         {
-                            AuraManager.SelfAura.RemoveAura(name);
-                            //LogForm.Instance.devDebug($"[AuraManager] -{name}");
+                            if (cmd == "aura=")
+                            {
+                                AuraManager.SelfAura.RefreshAura(name, value);
+                                //LogForm.Instance.devDebug($"[Aura=] {name} = {value}x");
+                            }
+                            else if (cmd == "aura-")
+                            {
+                                AuraManager.SelfAura.RemoveAura(name);
+                                //LogForm.Instance.devDebug($"[Aura-] Removved {name} = {value}x");
+                            }
                         }
-                        else if (tInf.StartsWith("m:"))
+                        else if (tInf.StartsWith("m:") && cmd == "aura-")
                         {
                             int.TryParse(tInf.Replace("m:", ""), out int targetId);
                             AuraManager.EnemyAura(targetId).RemoveAura(name);
@@ -637,7 +651,7 @@ namespace Grimoire.Tools
                     foreach (JObject aura in arr_auras)
                     {
                         string name = (string)aura["nam"];
-                        if (cmd == "aura+")
+                        if (cmd == "aura+" || cmd == "aura=")
                         {
                             //Somehow AE made the aura value
                             //uses stk and val at the same time

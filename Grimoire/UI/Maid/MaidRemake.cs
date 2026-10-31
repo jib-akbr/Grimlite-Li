@@ -161,7 +161,7 @@ namespace Grimoire.UI.Maid
                 {
                     if (!isPlayerInMyRoom)
                         await gotoTarget(targetUsername);
-					// await BotUtilities.WaitUntil(() => !shouldFollow,interval:400);
+                    // await BotUtilities.WaitUntil(() => !shouldFollow,interval:400);
                     Player.GoToPlayer(targetUsername);
                 }
 
@@ -299,7 +299,7 @@ namespace Grimoire.UI.Maid
                                 else
                                 {   // normal skill spamming
                                     // Previously Player.UseSkill(skillList[skillIndex]); 
-                                    useSkill(skillList[skillIndex]);    
+                                    useSkill(skillList[skillIndex]);
                                 }
                             }
 
@@ -555,12 +555,19 @@ namespace Grimoire.UI.Maid
                     await Task.Delay(350);
                 }
             }
-			else if (preset == "KA" || Player.EquippedClass == "KATHOOL ADEPT"){
-				int feed = Player.GetAuras(true, "Feeding");
-				int bottomFeed = Player.GetAuras(true, "Bottom Feeder");
-                if (feed > 9 || (bottomFeed == 0 && feed == 0))
+            else if (preset == "KA" || Player.EquippedClass == "KATHOOL ADEPT")
+            {
+                int feed = Player.GetAuras(true, "Feeding");
+                int bottomFeed = Player.GetAuras(true, "Bottom Feeder");
+                int feast = Player.GetAuras(true, "Frenzied Feast");
+                if ((feed > 9 && feast < 2) || 
+                    (bottomFeed == 0 && feed == 0 && feast == 0))
+                {
                     await waitSkill("3");
-			}
+                    await Task.Delay(300);
+                }
+                //await Task.Delay(350);
+            }
 
             // ultra gramiel
             if (Player.Map == "ultragramiel")
@@ -871,7 +878,7 @@ namespace Grimoire.UI.Maid
 
         private void debug(string text)
         {
-            LogForm.Instance.AppendDebug($"[Maid] {text}",doAnyway:true);
+            LogForm.Instance.AppendDebug($"[Maid] {text}", doAnyway: true);
         }
 
         private async Task waitForFirstJoin()
@@ -919,13 +926,13 @@ namespace Grimoire.UI.Maid
 
         private bool IsPlayerInMap(string targetUsername)
         {
-                var players = World.PlayersInMap;
+            var players = World.PlayersInMap;
 
-                foreach (string player in players)
-                {
+            foreach (string player in players)
+            {
                 if (player.ToLower() == targetUsername)
-                        return true;
-                }
+                    return true;
+            }
             return false;
         }
 

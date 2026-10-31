@@ -84,6 +84,12 @@ namespace Grimoire.Game
                 auras[name] = new PlayerAura(name, value, duration);
             //debug($"{name} aura added", aura);
         }
+        public void RefreshAura(string name, double value)
+        {
+            if (auras.TryGetValue(name, out PlayerAura aura))
+                aura.Refresh(value, aura.Duration);
+            //debug($"{name} aura added", aura);
+        }
         public void AuraIncrement(string name)
         {
             if (auras.TryGetValue(name, out PlayerAura aura))

@@ -13,7 +13,7 @@ namespace Grimoire.Networking
 
 		public event Action<string> MessageReceived;
 
-		private const int BufferSize = 1024;
+		private const int BufferSize = 1024*8;
 
 		private readonly TcpClient _client;
 
@@ -27,7 +27,7 @@ namespace Grimoire.Networking
 
 		public GrimoireClient(TcpClient client)
 		{
-			this._readBuffer = new byte[1024];
+			this._readBuffer = new byte[BufferSize];
 			this._spillBuffer = new List<byte>();
 			this._disconnectLock = new object();
 			this._client = client;
@@ -36,7 +36,7 @@ namespace Grimoire.Networking
 
 		public GrimoireClient(string address, int port)
 		{
-			this._readBuffer = new byte[1024];
+			this._readBuffer = new byte[BufferSize];
 			this._spillBuffer = new List<byte>();
 			this._disconnectLock = new object();
 			this._client = new TcpClient();
@@ -60,7 +60,7 @@ namespace Grimoire.Networking
 		{
 			try
 			{
-				this._client.GetStream().BeginRead(this._readBuffer, 0, 1024, new AsyncCallback(this.OnRead), null);
+				this._client.GetStream().BeginRead(this._readBuffer, 0, BufferSize, new AsyncCallback(this.OnRead), null);
 			}
 			catch
 			{

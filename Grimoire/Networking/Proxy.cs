@@ -146,7 +146,8 @@ namespace Grimoire.Networking
 
 		public void OnClientMessage(string message)
 		{
-			if (AppClosingToken.IsCancellationRequested) return;
+			if (AppClosingToken.IsCancellationRequested) 
+				return;
 			ReceivedFromClient?.Invoke(this.CreateMessage(message));
 
 			/*Receive receivedFromClient = this.ReceivedFromClient;
@@ -162,7 +163,8 @@ namespace Grimoire.Networking
 
 		public void OnServerMessage(string message)
 		{
-			if (AppClosingToken.IsCancellationRequested) return;
+			if (AppClosingToken.IsCancellationRequested) 
+				return;
 			ReceivedFromServer?.Invoke(this.CreateMessage(message));
 
 			/*Receive receivedFromServer = this.ReceivedFromServer;
