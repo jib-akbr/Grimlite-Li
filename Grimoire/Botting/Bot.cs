@@ -405,6 +405,7 @@ namespace Grimoire.Botting
         public void StopBackGroundSpammer()
         {
             _bsLabels.Clear();
+			//CmdBackgroundPacket2.StopAll();
         }
 
         private async void ToggleSpammer(IBotCommand cmd)

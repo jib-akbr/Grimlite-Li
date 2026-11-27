@@ -30,7 +30,24 @@ namespace Grimoire.Botting.Commands.Misc
             get;
             set;
         } = false;
+		
+		public types MsgType
+        {
+            get;
+            set;
+        } = types.server;
 
+        public enum types
+		{
+            server,     //0
+            warning,    //1
+            moderator,  //2
+			zone,       //3
+			trade,      //4
+			_event,     //5
+			whisper     //6
+        }
+		
         private bool Clear
         {
             get;
@@ -116,6 +133,12 @@ namespace Grimoire.Botting.Commands.Misc
 
             if (ModMessage)
             {
+				if (MsgType != types.server)
+				{
+					var _type = MsgType.ToString().Replace("_","");
+					Flash.CallGameFunction2("chatF.pushMsg", new string[] { _type, filteredText, "SERVER", "", "", "0" });
+                    return;
+				}
                 //Flash.CallGameFunction2("chatF.pushMsg", $"moderator,{text},SERVER,,,0");
                 Flash.CallGameFunction2("chatF.pushMsg", new string[] { "server", filteredText, "SERVER", "", "", "0" });
                 //await Proxy.Instance.SendToClient($"%xt%moderator%-1%{text}%");
@@ -125,7 +148,7 @@ namespace Grimoire.Botting.Commands.Misc
         public override string ToString()
         {
             string typetxt = Debug ? "Debug" : "Script";
-            string action = Text.Contains("{CLEAR}") ? "Clear" : "Log";
+            string action = Text.Contains("{CLEAR}") ? "Clear" : $"Log [{MsgType}]";
             return $"{action} {typetxt}: {Text}";
             //return Clear ? $"Clear {typetxt}" : $"Log {typetxt}: {Text}";
         }

@@ -52,6 +52,12 @@ namespace Grimoire.Game.Data
             "Pet",
             "Misc"
         };
+        public static readonly HashSet<string> _NonEnhance = new HashSet<string>
+        {
+            "Armor",
+            "Pet",
+            "Misc"
+        };
 
         public enum forgeID
         {
@@ -80,7 +86,8 @@ namespace Grimoire.Game.Data
             Arcana = 70991,
             Lacerate = 70750
         }
-        [JsonProperty("iEnh")]
+        //[JsonProperty("iEnh")]
+        [JsonProperty("EnhID")]
         public int Enhancement
         {
             get;
@@ -252,6 +259,7 @@ namespace Grimoire.Game.Data
         public bool IsWeapon => Weapons.Contains(Category);
 
         public bool IsEquippableNonItem => EquippableNonWeapon.Contains(Category);
+        public bool NonEnhance => _NonEnhance.Contains(Category);
 
         public bool ShouldSerializeDescription => false;
 

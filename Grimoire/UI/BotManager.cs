@@ -1511,15 +1511,103 @@ namespace Grimoire.UI
         {
             if (!string.IsNullOrEmpty(txtSaved.Text) && Directory.Exists(txtSaved.Text))
             {
+                //if (!string.IsNullOrWhiteSpace(txtSearchBot?.Text))
+                //{
+                //    PerformBotSearch();
+                //    return;
+                //}
                 lblBots.Text = string.Format("Number of Bots: {0}", Directory.EnumerateFiles(txtSaved.Text, "*.gbot", SearchOption.AllDirectories).Count());
                 treeBots.Nodes.Clear();
                 AddTreeNodes(treeBots, txtSaved.Text);
             }
         }
+        
+        /*
+        //Upcoming changes for search bot feature
+        private void txtSearchBot_TextChanged(object sender, EventArgs e)
+        {
+            PerformBotSearch();
+        }
+
+        private void txtSearchBot_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Escape)
+            {
+                txtSearchBot.Clear();
+                e.Handled = true;
+                e.SuppressKeyPress = true;
+            }
+        }
+
+        private void PerformBotSearch()
+        {
+            if (string.IsNullOrEmpty(txtSaved.Text) || !Directory.Exists(txtSaved.Text))
+                return;
+
+            string query = txtSearchBot.Text.Trim();
+            if (string.IsNullOrEmpty(query))
+            {
+                lblBots.Text = string.Format("Number of Bots: {0}", Directory.EnumerateFiles(txtSaved.Text, "*.gbot", SearchOption.AllDirectories).Count());
+                treeBots.Nodes.Clear();
+                AddTreeNodes(treeBots, txtSaved.Text);
+                return;
+            }
+
+            string rootDir = txtSaved.Text;
+            string[] allFiles;
+            try
+            {
+                allFiles = Directory.GetFiles(rootDir, "*.gbot", SearchOption.AllDirectories);
+            }
+            catch
+            {
+                return;
+            }
+
+            string[] keywords = query.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+            List<string> matches = new List<string>();
+            foreach (string file in allFiles)
+            {
+                string relPath = file.Substring(rootDir.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                if (keywords.All(k => relPath.IndexOf(k, StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    matches.Add(file);
+                }
+            }
+
+            lblBots.Text = $"Found: {matches.Count} of {allFiles.Length} bots";
+            treeBots.BeginUpdate();
+            try
+            {
+                treeBots.Nodes.Clear();
+                foreach (string file in matches)
+                {
+                    string relPath = file.Substring(rootDir.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+                    string relDir = Path.GetDirectoryName(relPath);
+                    string nodeText = string.IsNullOrEmpty(relDir)
+                        ? Path.GetFileName(file)
+                        : $"[{relDir}] {Path.GetFileName(file)}";
+
+                    TreeNode node = new TreeNode(nodeText)
+                    {
+                        Tag = file,
+                        ToolTipText = relPath
+                    };
+                    treeBots.Nodes.Add(node);
+                }
+            }
+            finally
+            {
+                treeBots.EndUpdate();
+            }
+        }         
+        */
 
         private void treeBots_AfterSelect(object sender, TreeViewEventArgs e)
         {
             string path = Path.Combine(txtSaved.Text, e.Node.FullPath);
+            //string path = Path.Combine(txtSaved.Text, e.Node.FullPath);
             if (File.Exists(path))
             {
                 if (ctrlpressed)
@@ -3096,6 +3184,16 @@ namespace Grimoire.UI
 
         private void btnBSStart_Click(object sender, EventArgs e)
         {
+            if (altpressed)
+            {
+                this.AddCommand(new CmdBackgroundPacket2 { 
+                    ActionW = CmdBackgroundPacket2.Action.ADD,
+                    Label = tbBSLabel.Text,
+                    Packet = tbBSPacket.Text,
+                    Delay = (int)numBSDelay.Value
+                }, (Control.ModifierKeys & Keys.Control) == Keys.Control);
+                return;
+            }
             this.AddCommand(new CmdBackgroundPacket
             {
                 ActionW = CmdBackgroundPacket.Action.ADD,
@@ -3107,6 +3205,17 @@ namespace Grimoire.UI
 
         private void btnBSStop_Click(object sender, EventArgs e)
         {
+            if (altpressed)
+            {
+                this.AddCommand(new CmdBackgroundPacket2
+                {
+                    ActionW = CmdBackgroundPacket2.Action.STOP,
+                    Label = tbBSLabel.Text,
+                    Packet = tbBSPacket.Text,
+                    Delay = (int)numBSDelay.Value
+                }, (Control.ModifierKeys & Keys.Control) == Keys.Control);
+                return;
+            }
             this.AddCommand(new CmdBackgroundPacket
             {
                 ActionW = CmdBackgroundPacket.Action.STOP,

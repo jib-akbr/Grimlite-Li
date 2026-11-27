@@ -38,8 +38,12 @@ namespace Grimoire.Botting.Commands.Misc.Statements
                     (i => i.Category == "Class" && i.IsEquipped)?.Name;
                     break;
                 case "{nr10}":
-                    Value2 = Player.Inventory.Items.FirstOrDefault
-                    (i => i.Category == "Class" && i.Quantity < 300_000)?.Name ?? "Error";
+                    Value2 = Player.Inventory.Items.FirstOrDefault(i => 
+                        i.Category == "Class" &&
+                        i.Enhancement != 0 && //skipped not enchanted class
+                        i.Quantity < 295_000 && //skipped rank 10 class
+                        (Player.IsMember || !i.IsMemberOnly)//Skips member class if u're non mem
+                    )?.Name ?? "Error";
                     break;
                 case "{helm}":
                     Value2 = Player.Inventory.Items.FirstOrDefault
