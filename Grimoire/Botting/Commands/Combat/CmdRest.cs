@@ -13,7 +13,7 @@ namespace Grimoire.Botting.Commands.Combat
 
         public async Task Execute(IBotEngine instance)
         {
-            BotData.BotState = BotData.State.Rest;
+            BotData.BotState = BotData.State.Move; //rest
             await instance.WaitUntil(() => World.IsActionAvailable(LockActions.Rest), () => instance.IsRunning && Player.IsLoggedIn);
             if (instance.Configuration.ExitCombatBeforeRest)
             {

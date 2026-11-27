@@ -120,7 +120,9 @@ namespace Grimoire.Networking.Handlers
                                 }
                             }
                         }
-                        else if (_role == SpeakerRole.LR)
+                        /* actually unnecessary, may interrupt if LR slot
+                         * swapped with other (KA for example)
+						else if (_role == SpeakerRole.LR)
                         {
                             foreach (string player in World.PlayersInMap)
                             {
@@ -131,6 +133,7 @@ namespace Grimoire.Networking.Handlers
                                 }
                             }
                         }
+						*/
 
                         // ================================
                         // CONTINUOUS ZONE POSITIONING

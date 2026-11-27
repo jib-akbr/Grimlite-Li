@@ -100,7 +100,7 @@ namespace Grimoire.Botting.Commands.Combat
             }
 
 
-            while (!_token.IsCancellationRequested && !onPause && Player.IsLoggedIn && Player.HasTarget && Player.GetTargetHealth() > 0)
+            while (!_token.IsCancellationRequested && !onPause && Player.IsLoggedIn && Player.HasTarget)
             {
                 switch (this.Monster.ToLower())
                 {
@@ -177,6 +177,8 @@ namespace Grimoire.Botting.Commands.Combat
 
                 if (s.waitCd && !s.hasaura())
                     await Task.Delay(200);
+				if (Player.GetTargetHealth() == 0)
+					return;
 
                 // if (_token.IsCancellationRequested || onPause || !Player.HasTarget)
                 // return;
