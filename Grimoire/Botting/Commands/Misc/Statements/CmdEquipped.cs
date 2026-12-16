@@ -17,20 +17,20 @@ namespace Grimoire.Botting.Commands.Misc.Statements
         {
             var itemName = instance.ResolveVars(Value1);
             var items = Player.Inventory.Items;
-            bool itemfound;
+            bool equipped;
             if (int.TryParse(itemName, out int id))
-                itemfound = items.Find(i => i.Id == id && i.IsEquipped)?.IsEquipped ?? false;
+                equipped = items.Find(i => i.Id == id && i.IsEquipped)?.IsEquipped ?? false;
             else if (Enum.TryParse<InventoryItem.forgeID>(itemName, ignoreCase: true, out var forge))
-                itemfound = items.Find(i => i.ForgeEnhancement == forge && i.IsEquipped)?.IsEquipped ?? false;
+                equipped = items.Find(i => i.ForgeEnhancement == forge && i.IsEquipped)?.IsEquipped ?? false;
             else
-                itemfound = items.Find(i => i.IsEquipped && i.Name.EqualsIgnoreCase(itemName))?.IsEquipped ?? false;
+                equipped = items.Find(i => i.IsEquipped && i.Name.EqualsIgnoreCase(itemName))?.IsEquipped ?? false;
 
 
 
             //if (!(Player.Inventory.Items.Find((InventoryItem x) => x.Name.EqualsIgnoreCase(itemName))?.IsEquipped ?? false))
 
 
-            if (itemfound)
+            if (!equipped)
             {
                 instance.Index++;
             }

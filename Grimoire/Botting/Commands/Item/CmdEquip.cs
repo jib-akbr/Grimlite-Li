@@ -84,6 +84,7 @@ namespace Grimoire.Botting.Commands.Item
 				else
 					Player.Equip(item.Id);
 				}
+				await Task.Delay(1000);
 			}
 		}
 
